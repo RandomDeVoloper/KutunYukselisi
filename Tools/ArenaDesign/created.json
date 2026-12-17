@@ -1,0 +1,56 @@
+[
+  {
+    "name": "A1_Ruins_WestSentinel",
+    "actor": {
+      "refPath": "/Game/Kutun/Maps/Stand_Arena1.Stand_Arena1:PersistentLevel.StaticMeshActor_41"
+    }
+  },
+  {
+    "name": "A1_Ruins_NorthBrokenPillar",
+    "actor": {
+      "refPath": "/Game/Kutun/Maps/Stand_Arena1.Stand_Arena1:PersistentLevel.StaticMeshActor_42"
+    }
+  },
+  {
+    "name": "A1_Ruins_UpperPathMarker",
+    "actor": {
+      "refPath": "/Game/Kutun/Maps/Stand_Arena1.Stand_Arena1:PersistentLevel.StaticMeshActor_43"
+    }
+  },
+  {
+    "name": "A1_Ruins_EastBrokenPillar",
+    "actor": {
+      "refPath": "/Game/Kutun/Maps/Stand_Arena1.Stand_Arena1:PersistentLevel.StaticMeshActor_46"
+    }
+  },
+  {
+    "name": "A1_Ruins_SouthSentinel",
+    "actor": {
+      "refPath": "/Game/Kutun/Maps/Stand_Arena1.Stand_Arena1:PersistentLevel.StaticMeshActor_49"
+    }
+  },
+  {
+    "name": "A1_Ruins_EntryBrokenPillar",
+    "actor": {
+      "refPath": "/Game/Kutun/Maps/Stand_Arena1.Stand_Arena1:PersistentLevel.StaticMeshActor_186"
+    }
+  },
+  {
+    "name": "A1_Sanctuary_WestArch",
+    "actor": {
+      "refPath": "/Game/Kutun/Maps/Stand_Arena1.Stand_Arena1:PersistentLevel.StaticMeshActor_218"
+    }
+  },
+  {
+    "name": "A1_Sanctuary_EastArch",
+    "actor": {
+      "refPath": "/Game/Kutun/Maps/Stand_Arena1.Stand_Arena1:PersistentLevel.StaticMeshActor_225"
+    }
+  },
+  {
+    "name": "A1_Sanctuary_ThresholdPillar",
+    "actor": {
+      "refPath": "/Game/Kutun/Maps/Stand_Arena1.Stand_Arena1:PersistentLevel.StaticMeshActor_230"
+    }
+  }
+]
