@@ -228,4 +228,9 @@ assert gamemode["bMatchOver"] is True
   - Ruling: `WBP_ErlikStory` Görev 4'e taşındı; ilk kez orada gerekiyor.
   - Ruling: kalan düşmanlar ölüm efektiyle değil, yerlerine `BP_Soul` bırakılıp silinerek kalkıyor; hepsinin sarsıntı ve ağır çekimi üst üste binerdi.
 - **Görev 4 için:** yol rampaları kuruldu; `ErlikPathGate` yolun başına (28500, 9200) konacak.
-- **Sırada:** Görev 3.
+- **Görev 3:** bitti; `check_totem.py` geçiyor (`601b9cb` ve ardından gelen düzeltme).
+  - Ruling: totem modeli `CrimsonMedallion` değil `BalbalGuardian`; ilki aslında bir halı. Yanlışsa model tek özellikle değişir.
+  - Ruling: totemi yalnızca oyuncunun o an yönettiği karakter ya da kılıç alır; boş duran kılıç alamaz.
+  - Denenmedi: totemi uçan kılıcın üstündeyken almak ve düşmanı normal vuruşla öldürmek (testte boşluğa düşürülüyor).
+  - Not: `screenshot()` editör sahnesini çeker, PIE aktörlerini göstermez. Testler giriş sahnesini geçici 2 sn yapar.
+- **Sırada:** Görev 4 (`WBP_ErlikStory` dahil).
