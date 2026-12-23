@@ -23,4 +23,8 @@ def text(r):
 
 def value(result):
     """Toolset cevabindaki returnValue'yu dondurur."""
-    return json.loads(text(result)).get('returnValue')
+    raw = text(result)
+    try:
+        return json.loads(raw).get('returnValue')
+    except ValueError:
+        raise RuntimeError(raw[:300]) from None
