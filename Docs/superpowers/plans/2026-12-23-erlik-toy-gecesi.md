@@ -217,3 +217,15 @@ assert gamemode["bMatchOver"] is True
 - [ ] **Step 3:** Paketlenmiş oyunu ana menüden başlat, gerçekten 50 düşman öldür ve ana menüye kadar bitir. Bir kez yoldan düş, bir kez ateşe düş.
 - [ ] **Step 4:** Tasarım belgesinin "İlk parça" kabul listesini tek tek işaretle; geçmeyeni açıkça yaz.
 - [ ] **Step 5: Commit** `docs: Erlik ilk parça kanıtları`.
+
+---
+
+## İlerleme ve kararlar
+
+- **Görev 1:** bitti (`a427067`, rampalar `0144dc8`). Ruling: düşen kaya denemesi Görev 7'ye taşındı; fareyi basılı tutmak betikle verilemiyor. Yanlışsa bedeli `FallSpeed` ayarıdır.
+- **Görev 2:** bitti; `check_kill50.py` ve `check_timeup.py` geçiyor.
+  - Ruling: `StartTotemStage` parametre almıyor; ölüm yerini Görev 3'te akışın kendisi bulacak. `AddKill` öldüren düşmanı bilmiyor.
+  - Ruling: `WBP_ErlikStory` Görev 4'e taşındı; ilk kez orada gerekiyor.
+  - Ruling: kalan düşmanlar ölüm efektiyle değil, yerlerine `BP_Soul` bırakılıp silinerek kalkıyor; hepsinin sarsıntı ve ağır çekimi üst üste binerdi.
+- **Görev 4 için:** yol rampaları kuruldu; `ErlikPathGate` yolun başına (28500, 9200) konacak.
+- **Sırada:** Görev 3.
