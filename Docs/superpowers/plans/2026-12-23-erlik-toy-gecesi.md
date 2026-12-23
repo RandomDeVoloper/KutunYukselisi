@@ -240,4 +240,18 @@ assert gamemode["bMatchOver"] is True
   - Ruling: 50. düşman testi ortak `scenario.py` başlangıcını kullanır.
   - Yeni replikler taslak: "Fifty souls. Enough to wake me." ve "Follow me."
   - `FadeTo` ve `ShowTitle` henüz yok; Görev 6 ve 8'de eklenecek.
-- **Sırada:** Görev 5 (totemden sonra düşmek ölüm değil).
+
+## Sonra yapılacaklar (beklemede)
+
+Kullanıcı kararı, 2026-12-23: kalan işler sonraya bırakıldı. Devamının nasıl olacağını **kullanıcı anlatacak**; o anlatmadan Görev 5-9'a başlanmaz. Anlatımı tasarım belgesiyle çelişirse anlatımı geçerlidir, önce belge ve bu plan güncellenir.
+
+- [ ] Totemden sonra yoldan düşmek ölüm olmasın (Görev 5)
+- [ ] Heykele dokunma ve toy gecesine geçiş (Görev 6)
+- [ ] Toy gecesinde kaya sabitleme sınavı (Görev 7)
+- [ ] Uyanış, yemin, "Find Ülgen", TOYGARD yazısı (Görev 8)
+- [ ] Paketlenmiş oyunda baştan sona deneme (Görev 9)
+- [ ] Kartalın emirle dalıp düşmanı sersemletmesi ve yoldaki pusu
+- [ ] Diğer üç sınav: tut, büyüt/küçült, hepsi
+- [ ] Animasyonlu gerçek kartal modeli
+- [ ] Elle denenecek: totemi kılıç üstündeyken almak, 50. düşmanı normal vuruşla öldürmek, heykele yolu kendin yürümek
+- [ ] Bakılacak: kılıç yol boyunca her saniye çağrılıyor, kartalla birlikte kalabalık mı?
