@@ -21,9 +21,15 @@ def start(x, y, z, yaw=0):
         sys.exit('DUR: PIE zaten acik, baskasi kullaniyor olabilir')
     if value(call(SC, 'get_current_level')) != MAP:
         sys.exit('DUR: editorde Stand_Arena1 acik degil')
-    call(ED, 'StartPIE', {'options': {
-        'bSimulate': False, 'playMode': 'PlayMode_InViewPort', 'warmupSeconds': 1,
-        'startTransform': xform(x, y, z, yaw)}})
+    director = actors('BP_CutsceneDirector_C')[0]
+    seconds = get(director, 'cutsceneDuration')['cutsceneDuration']
+    put(director, cutsceneDuration=2)       # giris sahnesini yalnizca bu PIE icin kisalt
+    try:
+        call(ED, 'StartPIE', {'options': {
+            'bSimulate': False, 'playMode': 'PlayMode_InViewPort', 'warmupSeconds': 1,
+            'startTransform': xform(x, y, z, yaw)}})
+    finally:
+        put(director, cutsceneDuration=seconds)
 
 
 def stop():
@@ -93,3 +99,15 @@ def move_together(refs, places):
               "    return {'ok': True}\n") % (json.dumps(items), AC)
     return text(call('editor_toolset.toolsets.programmatic.ProgrammaticToolset',
                      'execute_tool_script', {'script': script}))
+
+
+def screenshot(path, x, y, z, pitch, yaw):
+    """Editor sahnesinin goruntusunu alir; PIE aktorleri gorunmez."""
+    import base64
+    notes = {'gridSpacing': 0, 'gridExtent': 0, 'gridHeight': 0,
+             'maxLabelDistance': 0, 'classFilter': [], 'maxLabels': 0}
+    pose = xform(x, y, z, yaw)
+    pose['rotation']['pitch'] = pitch
+    shot = value(call(ED, 'CaptureViewport', {'captureTransform': pose, 'annotations': notes}))
+    with open(path, 'wb') as file:
+        file.write(base64.b64decode(shot.get('image', shot)['data']))
