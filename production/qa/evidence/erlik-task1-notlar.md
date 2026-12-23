@@ -14,3 +14,7 @@ Diğer iki yol yürünmedi. Görüntü `erlik-yol-genel.png` yolun genel halidir
 ## Düşen kayayı yakalama: DENENMEDİ
 
 Basılı fare tuşu betikle verilemediği için elle denenmesi gerekiyor. Karar: Görev 7'de, sınav kurulunca elle 5 deneme yapılır; 3'ü başarılmazsa `FallSpeed` düşürülür. Yanlış çıkarsa bedeli yalnızca bu değerin değişmesidir. Sabitlenen kalasın üstünde durulabildiği 2026-12-17'de köprü dersinde denenmişti.
+
+## Yol düzleme: GEÇTİ (2026-12-23)
+
+Kullanıcı kararıyla `4_TanriAlani/Gameplay/YolRampalari` klasörüne 23 görünmez rampa (`ErlikRamp_*`, `InvisibleWall`, oyunda gizli) kondu. Aynı yöntemle yeniden yürütüldü: arena kenarından platforma 0 zıplama, yaklaşık 22 sn. En dik rampa 39 derece. Hat x 33200-34600 arasında (33100,17900), (33300,18800), (34600,19000) noktalarından geçmeli; doğrudan gidilirse boşluğun köşesi kesilir.
