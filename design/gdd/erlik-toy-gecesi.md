@@ -171,7 +171,7 @@ Bu tablodaki bütün kurallar Claude'un önerisidir **[Ö]**.
 | `Oba_L` | Neredeyse boş; `MapsToCook` listesinde yok | Yerleşim kurulmalı; paketlemeye girmeli |
 | `BP_CutsceneDirector` | `Stand_Arena1` açılınca giriş sinematiği başlıyor | Uyanışta **yeniden başlamamalı** |
 | Obanın modelleri | Otag, OtagRoyal, Tent, CampfireCauldron, Cart, Banner var | Hazır |
-| Totem modeli | Yok | İlk parçada CrimsonMedallion |
+| Totem modeli | Yok | İlk parçada küçültülmüş BalbalGuardian (CrimsonMedallion aslında halı) |
 | Kartal modeli | Projede bulunamadı | İlk parçada geçici model; sonra uçma, konma, bekleme animasyonlu |
 
 İlgili belge: `design/gdd/stand-arena-level-design.md`. Bu belge onaylanınca oraya karşılıklı bağlantı eklenir.
