@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** 50. düşmandan ana menüye kadar totem, kartal, toy gecesinde Sabitle sınavı ve yemin takılmadan oynansın.
+**Goal:** 50. düşmandan ana menüye kadar totem, kartal ve yalnızca izlenen son gece sekansı takılmadan aksın; sürüm bu sekansla bitsin.
 
 **Architecture:** Bütün akışı `Stand_Arena1`'e konan tek bir aktör, `BP_ErlikStory`, aşama numarasıyla yönetir; diğer parçalar ona haber verir. Toy gecesi (`Oba_L`) ayrı harita olarak açılmaz, `Stand_Arena1`'in içine uzak bir noktaya bölüm olarak yüklenir. Böylece 50 düşman silinmez, giriş sinematiği tekrar oynamaz ve `Oba_L`'de maç sayacı başlamaz.
 
@@ -16,10 +16,10 @@
 - Editör ana klasörü açar: `C:/Users/Niyazi/KutunYukselisi`, bugünkü dal `claude/throw-damage-on-main`. Asset işi orada yapılır. Editör açıkken dal değiştirilmez, tek editör çalışır, aynı anda tek kişi asset düzenler.
 - PIE açıkken Blueprint düzenlenmez. Haritayı değiştirmeden önce `is_dirty` ile kaydedilmemiş iş kontrol edilir.
 - Commit yalnızca kullanıcı bu planı ve commit adımlarını onayladıysa atılır; push yapılmaz. Yalnızca adı geçen dosyalar eklenir.
-- Yeni oyuncu gücü yok. Kartalın dalışı, pusu ve diğer üç sınav bu planda yok.
+- Yeni oyuncu gücü yok. Kartalın dalışı, pusu ve sınavların hiçbiri bu planda yok.
 - Altın renk yalnızca oyuncunun gücünde; kartal ve heykel Gök Mavisi `#3E6FA3`, ruhlar turkuaz.
 - Erlik'in replikleri Türkçe; ekrandaki görev ve altyazılar İngilizce. Türkçe harf gereken yerde `ToygardText`/`ToygardHeading` fontu kullanılır.
-- Ayar değerleri örnekten düzenlenebilir değişkendir: hedef 50, kartal mesafesi 600, kaya arası 4 sn, gölge 1,5 sn, basamak 3, yardım 2.
+- Ayar değerleri örnekten düzenlenebilir değişkendir: hedef 50, kartal mesafesi 600.
 - DSL ile yazılan her grafik geri okunur, kopuk eski düğümler silinir, Blueprint editörde hatasız derlenir.
 
 ## Review Focus
@@ -27,8 +27,8 @@
 - Oyuncu uçan kılıcın üstündeyken totemden geçer ya da heykele varır: totem alınmalı, dokunmak için inmesi istenmeli. (Görev 3, 6)
 - Oyuncu elinde nesne tutarken toy gecesine geçer: nesne bırakılmalı, eller kilitli kalmamalı. (Görev 6)
 - İki düşman aynı anda ölür ya da 50. ölüm süre bitişiyle çakışır: tek totem, TIME'S UP yok. (Görev 2)
-- Oyuncu kayanın altında kalır ya da toy gecesinde boşluğa düşer: ölüm ekranı değil, yarığın başı. (Görev 5, 7)
-- Oyuncu kararma ya da sınav sırasında duraklatır: her şey durur, dönünce kaldığı yerden sürer. (Görev 8)
+- Oyuncu totemden sonra yoldan düşer: ölüm ekranı değil, son durak. (Görev 5)
+- Oyuncu kararma ya da son gece sekansı sırasında duraklatır: her şey durur, dönünce kaldığı yerden sürer. (Görev 8)
 
 ## Dosyalar
 
@@ -39,8 +39,7 @@ Yollar `Content/Kutun/` altındadır.
 | Yeni `Gameplay/Erlik/BP_ErlikStory` | Aşama, görev yazısı, son durak, geçişler |
 | Yeni `Gameplay/Erlik/BP_ErlikTotem` | Toplanan totem |
 | Yeni `Gameplay/Erlik/BP_ErlikEagle` | Duraklar arasında uçan kartal |
-| Yeni `Gameplay/Erlik/BP_FallingRock` | `BP_Throwable` çocuğu, kırılan kaya |
-| Yeni `Gameplay/Erlik/BP_RockTrial` | Kaya üretimi, yardım, sınavın bitişi |
+| Yeni `Maps/Cinematics/LS_ToyNight` | Son gece sekansı |
 | Yeni `Gameplay/Erlik/M_ErlikSpirit` | Mavi, ışıyan ruh materyali |
 | Yeni `UI/Widgets/WBP_ErlikStory` | Görev, altyazı, istem, kararma, TOYGARD yazısı |
 | Değişir `Core/GameMode/BP_StandGameMode` | `AddKill` artık harita açmaz |
@@ -50,7 +49,7 @@ Yollar `Content/Kutun/` altındadır.
 | Değişir `Maps/Stand_Arena1`, `Maps/Oba_L`, `Config/DefaultGame.ini` | Yerleşim, paketleme |
 | Yeni `Tools/ErlikStory/*.py` | MCP istemcisi ve doğrulamalar |
 
-**Aşamalar (`Stage`, int):** 0 beklemede, 1 totem düştü, 2 kartalı izle, 3 toy gecesi, 4 yemin, 5 bitti.
+**Aşamalar (`Stage`, int):** 0 beklemede, 1 totem düştü, 2 kartalı izle, 3 toy gecesi, 4 yemin (sonraki sürüm, bu planda kullanılmaz), 5 bitti.
 
 ---
 
@@ -160,51 +159,51 @@ assert gamemode["bMatchOver"] is True
 
 **Interfaces:**
 - Consumes: `TouchPoint`, `FadeTo`, `SetPrompt`, `SetCheckpoint`.
-- Produces: `TryTouchStatue()`, `EnterToyNight()`, `ReturnToStatue()`; `Oba_L` içinde `TargetPoint` etiketleri `ToyStart`, `TrialStart`, `TrialEnd`.
+- Produces: `TryTouchStatue()`, `EnterToyNight()`; `Oba_L` içinde `TargetPoint` etiketi `ToyStart`.
 
 - [ ] **Step 1: Başarısız doğrulama:** oyuncu `TouchPoint`'te elinde nesneyle dururken `E` basılır; 6 sn içinde `Stage == 3`, oyuncu `ToyStart`'a 200 birimden yakın, `CrushedComp` boş ve `bIsGrabbing` false, `WBP_StandHUD_C` ve `WBP_LoadingScreen_C` sayısı 0, `BP_CutsceneDirector` yeniden başlamamış.
 - [ ] **Step 2:** Çalıştır, FAIL gör.
-- [ ] **Step 3:** `Oba_L`'yi kaba yerleşimle kur: 60x40 m zemin, ortada `CampfireCauldron`, çevrede 1 `OtagRoyal`, 4 `Otag`, 2 `Tent`, 1 `Cart`, 4 `Banner`; ayrıca yarık alanı ve üç işaret noktası. Kendi gökyüzünü ve yönlü ışığını koyma; ateş için yerel ışık kullan. Zeminin 1000 birim altına, bütün alanı kaplayan ve oyuncuyu `RespawnAtCheckpoint`'e gönderen bir tetikleyici koy; `BP_DeathZone` buraya ulaşmaz.
+- [ ] **Step 3:** `Oba_L`'yi kaba yerleşimle kur: 60x40 m zemin, ortada `CampfireCauldron`, çevrede 1 `OtagRoyal`, 4 `Otag`, 2 `Tent`, 1 `Cart`, 4 `Banner`; ayrıca `ToyStart` işaret noktası. Kendi gökyüzünü ve yönlü ışığını koyma; ateş için yerel ışık kullan. Zeminin 1000 birim altına, bütün alanı kaplayan ve oyuncuyu `RespawnAtCheckpoint`'e gönderen bir tetikleyici koy; `BP_DeathZone` buraya ulaşmaz.
 - [ ] **Step 4:** `E` tuşunun boş olduğunu oyunda doğrula (doluysa `F`). İstem yalnızca Stage 2'de, 400 birim içinde ve oyuncu yayayken: `Press E to touch the stone`; kılıçtayken `Dismount to touch the stone`.
 - [ ] **Step 5:** `EnterToyNight`: repliği göster ("Uyan. Bu kez gerçekten."), tutulanı bırak, 1,5 sn karart, `Oba_L`'yi `Load Level Instance (by Soft Object)` ile (300000, 0, 2000) noktasına yükle, `OnLevelShown` gelince oyuncuyu taşı, son durağı `ToyStart` yap, Stage 3, aç. Konum `DeathZone_OutOfBounds`'un (x en çok 111000) dışındadır. Yükleme 15 sn'de gelmezse oyuncu heykelde kalır, ekran açılır, istem yeniden çıkar.
 - [ ] **Step 6:** `Oba_L`'yi `MapsToCook`'a editör ayarlarından ekle; `git diff` tek satır göstermeli.
 - [ ] **Step 7:** Çalıştır, PASS gör; `erlik-toy.png` sakla. **Commit** `feat: toy gecesine geçiş`.
 
-### Task 7: Sabitle sınavı
+### Task 7: Son gece sekansı
+
+Sahne sırası onaylandı (kullanıcı, 2026-12-24): tasarım belgesi 3.4. Kullanıcı önce kaba halin kurulmasını istedi; heykelden geçiş (Görev 6) sonra bağlanır.
 
 **Files:**
-- Create: `BP_FallingRock`, `BP_RockTrial`, `Tools/ErlikStory/check_trial.py`
-- Modify: `Oba_L`
+- Create: `Maps/Cinematics/LS_ToyNight`, `Tools/ErlikStory/check_toynight.py`
+- Modify: `Oba_L`, `BP_ErlikStory`
 
 **Interfaces:**
-- Consumes: `ToyStart`, `TrialStart`, `TrialEnd`, `SetCheckpoint`, `BP_ErlikEagle.FlyTo`, Görev 1'in `FallSpeed` değeri.
-- Produces: `BP_RockTrial.StartTrial()`, `OnRockMissed()`, `OnTrialCompleted` (olay); `SpawnInterval: float = 4`, `ShadowWarning: float = 1.5`, `StepsNeeded: int = 3`, `MissesForHelp: int = 2`.
+- Consumes: `ToyStart`, `EnterToyNight`, `ShowLine`, `FadeTo`.
+- Produces: `PlayToyNight()`, `OnToyNightFinished` (olay; bitişte ve atlamada bir kez).
 
-- [ ] **Step 1: Başarısız doğrulama:** hiç dokunulmadan 2 kaya kırılınca sabit basamak sayısı 1, 6 kaya kırılınca 3 olur; oyuncu ateşe ya da zeminin altına taşınınca ölüm ekranı çıkmaz, `TrialStart`'a döner ve basamak sayısı değişmez; oyuncu `TrialEnd`'e varınca `OnTrialCompleted` bir kez yayınlanır.
+- [ ] **Step 1: Başarısız doğrulama:** Stage 3'te sekans kendiliğinden başlar; oynarken hareket girdisi oyuncuyu yerinden oynatmaz, `WBP_StandHUD_C` ve `WBP_Restart_C` sayısı 0'dır; sekans bitince ve `SPACE` ile atlanınca `OnToyNightFinished` tam bir kez yayınlanır.
 - [ ] **Step 2:** Çalıştır, FAIL gör.
-- [ ] **Step 3:** Yarık 1400 birim genişliğinde olsun (koşarak zıplama yaklaşık 850). İçinde ateş ve oyuncuyu `RespawnAtCheckpoint`'e gönderen tetikleyici.
-- [ ] **Step 4:** `BP_RockTrial`: yarık üstündeki üç basamak noktasından boş olana sırayla kaya düşürür; önce `ShadowWarning` kadar gölge gösterir. `BP_FallingRock` tutulmadan zemine çarparsa kırılır ve `OnRockMissed` çağırır. Fiziği kapanmış (TAB) kaya basamak sayılır ve kalır. Oyuncuya çarpan kaya öldürmez, geri iter.
-- [ ] **Step 5:** `StartTrial` son durağı `TrialStart` yapar. Başta kartal ilk gölgeye konup kalkar, replik: "Düşeni tut. Göğe çivile." Her `MissesForHelp` kaçırmada bir kayayı kendisi sabitler.
-- [ ] **Step 6:** Betiği çalıştır, PASS gör. Elle iki kez bitir: bir kez üç basamakla, bir kez tek kayayı X ekseninde uzatarak. `erlik-sinav.png` sakla.
-- [ ] **Step 7: Commit** `feat: Sabitle sınavı`.
+- [ ] **Step 3:** `LS_ToyNight`'ı onaylanan sahne sırasıyla kaba kur: hayal meyal, siluet ve dumanla, yaklaşık 50 sn. Hiçbir yüz görünmez.
+- [ ] **Step 4:** Replikleri bağla: "Bak. Son mutlu gecen.", "Dua ettiklerin geldi.", "Onları kurtaramazsın. Ben de denedim."
+- [ ] **Step 5:** Çalıştır, PASS gör; `erlik-son-gece.png` sakla. **Commit** `feat: son gece sekansı`.
 
-### Task 8: Uyanış, yemin ve bölüm sonu
+### Task 8: Toy gecesinin sonu ve bölüm sonu
 
 **Files:**
-- Create: `Tools/ErlikStory/check_oath.py`
+- Create: `Tools/ErlikStory/check_ending.py`
 - Modify: `BP_ErlikStory`, `WBP_ErlikStory`, `Oba_L`
 
 **Interfaces:**
-- Consumes: `OnTrialCompleted`, `ReturnToStatue`, `ShowTitle`.
-- Produces: `StartOath()`, `SwearOath()`.
+- Consumes: `OnToyNightFinished`, `ShowTitle`.
+- Produces: `StartEnding()`.
 
-- [ ] **Step 1: Başarısız doğrulama:** sınav bitince en çok 10 sn içinde `Stage == 4`, oyuncu `TouchPoint`'te, giriş sinematiği oynamıyor; 10 sn tuşa basılmazsa Stage 4 kalır; `E` ile Stage 5 olur ve en çok 12 sn sonra açık harita `L_MainMenu`'dür.
+- [ ] **Step 1: Başarısız doğrulama:** son gece sekansı bitince en çok 10 sn içinde `Stage == 5`; oyuncu heykele dönmez, yeni görev yazısı çıkmaz, giriş sinematiği oynamaz; en çok 12 sn sonra açık harita `L_MainMenu`'dür.
 - [ ] **Step 2:** Çalıştır, FAIL gör.
-- [ ] **Step 3:** Sınavdan sonra oba ateşi büyür, "Onları kurtaramazsın. Ben de denedim.", kamera oyuncunun yerdeki kendi bedenini gösterir (en çok 4 sn, `SPACE` geçer), kararır, `ReturnToStatue`.
-- [ ] **Step 4:** `StartOath`: hareket kapalı, bakış açık; "Kimin kanını istiyorsun?" ve `Press E to swear`. `SwearOath`: el taşa basar, heykelin gözleri ve kristalleri parlar, çatlak efekti, `SetQuest("Find Ülgen")` 3 sn, `ShowTitle`, `L_MainMenu`.
-- [ ] **Step 5:** Kalan replikleri bağla: toy başlarken "Bak. Son mutlu gecen.", gök yarılınca "Dua ettiklerin geldi." Altyazı İngilizce karşılığıdır; ses kaydı bu parçada yoktur.
-- [ ] **Step 6:** Standalone'da kararma, sınav ve yemin anlarında Escape ile duraklat ve dön: kaya, kartal, altyazı ve kararma durmalı, sonra sürmeli.
-- [ ] **Step 7:** Betiği çalıştır, PASS gör; `erlik-yemin.png` sakla. **Commit** `feat: yemin ve bölüm sonu`.
+- [ ] **Step 3:** `OnToyNightFinished` gelince (bitiş ya da atlama) `StartEnding` bir kez çalışır, ekran karanlık kalır.
+- [ ] **Step 4:** Karanlıkta Stage 5, `ShowTitle`, `L_MainMenu`. Uyanış, yemin ve "Go to your ruined camp" görevi sonraki sürümdedir.
+- [ ] **Step 5:** Replik altyazılarını denetle. Altyazı İngilizce karşılığıdır; ses kaydı bu parçada yoktur.
+- [ ] **Step 6:** Standalone'da kararma, son gece ve bölüm sonu anlarında Escape ile duraklat ve dön: sekans, kartal, altyazı ve kararma durmalı, sonra sürmeli.
+- [ ] **Step 7:** Betiği çalıştır, PASS gör; `erlik-son.png` sakla. **Commit** `feat: toy gecesinin sonu ve bölüm sonu`.
 
 ### Task 9: Baştan sona ve paketlenmiş oyun
 
@@ -222,7 +221,7 @@ assert gamemode["bMatchOver"] is True
 
 ## İlerleme ve kararlar
 
-- **Görev 1:** bitti (`a427067`, rampalar `0144dc8`). Ruling: düşen kaya denemesi Görev 7'ye taşındı; fareyi basılı tutmak betikle verilemiyor. Yanlışsa bedeli `FallSpeed` ayarıdır.
+- **Görev 1:** bitti (`a427067`, rampalar `0144dc8`). Ruling: düşen kaya denemesi Görev 7'ye taşındı; fareyi basılı tutmak betikle verilemiyor. Yanlışsa bedeli `FallSpeed` ayarıdır. Güncelleme (2026-12-24): kaya sınavı çıkarıldığı için bu deneme artık gerekmiyor.
 - **Görev 2:** bitti; `check_kill50.py` ve `check_timeup.py` geçiyor.
   - Ruling: `StartTotemStage` parametre almıyor; ölüm yerini Görev 3'te akışın kendisi bulacak. `AddKill` öldüren düşmanı bilmiyor.
   - Ruling: `WBP_ErlikStory` Görev 4'e taşındı; ilk kez orada gerekiyor.
@@ -241,17 +240,64 @@ assert gamemode["bMatchOver"] is True
   - Yeni replikler taslak: "Fifty souls. Enough to wake me." ve "Follow me."
   - `FadeTo` ve `ShowTitle` henüz yok; Görev 6 ve 8'de eklenecek.
 
+- **Görev 7 (son gece sekansı): kaba hali kuruldu, 2026-12-24.** Oyunda iki kez baştan sona oynatıldı; ikinci oynatmadan sonra yalnızca Togan'ın yüksekliği değişti. Görüntü: `production/qa/evidence/erlik-son-gece-kaba.png`.
+  - Dosyalar: `Kutun/Maps/L_ToyNight`, `Kutun/Cinematics/ToyNight/` (`LS_ToyNight`, `BP_ToyNight` alt yazılar, `M_Toy*`, `MI_*`).
+  - Ruling: `Oba_L` bir harita değil, `L_Trailer`'a eski bir yönlendirme; ona dokunulmadı, `L_ToyNight` açıldı. Görev 6 `Oba_L` yerine bunu açacak.
+  - Ruling: sürüm bu sekansla bittiği için heykele dönüş yok; harita `Stand_Arena1` içine yüklenmek yerine kararma sırasında ayrı açılabilir.
+  - Ruling: projede hacimsel sis kapalı olduğundan duman, siluetlerin arkasındaki kartlarla (`M_ToyHaze`) veriliyor.
+  - Geçici: insan, Togan ve saldıranlar Mongol modeli; kase küre; kanat sesi `SW_Woosh`; çığlık sesi projede yok, yerine savaş narası var.
+  - Yapılmadı: atlama tuşu, `OnToyNightFinished`, `check_toynight.py`, `check_toynight.py` dışındaki geçiş işleri Görev 6'da yapıldı.
+
+- **Görev 6 (heykele dokunuş ve geçiş): yapıldı, 2026-12-24.** `Tools/ErlikStory/check_touch.py` geçiyor.
+  - `BP_ErlikStory`: `CheckTouch` (0,1 sn'de bir, kartal yola çıkınca başlar), `UpdateTouch`, `EnterToyNight`, `OpenToyNight`; `TouchDistance` 600. E ya da gamepad sol tuşu yalnızca `bTouchRequested` yazar.
+  - Dokunma noktası `Perches` listesinin sonuncusu: heykelin dibindeki yeni `ErlikPerch_11`; kartal da oraya konar.
+  - Akış: replik, 1,5 sn kararma, 2,5 sn'de `L_ToyNight` açılır. Kılıçtayken `Dismount to touch the stone` çıkar, geçiş olmaz.
+  - Gerçek E basışıyla da denendi: `production/qa/evidence/erlik-dokunma.png`. `L_ToyNight` `MapsToCook` listesine eklendi, paket alınmadı.
+  - `scenario.py`: oyuncu yere inmeden 50. düşman öldürülünce totem tam altında belirip hemen alınıyordu; test artık inişi bekliyor. Totem, kılıç, kartal, 50 düşman ve süre testleri geçiyor.
+  - Denenmedi: gamepad tuşu, kılıç üstündeyken çıkan istem, menüye dönüş, yolu elle yürümek.
+  - `BP_ToyNight` sekans bitince `L_MainMenu`'yü açar; TOYGARD yazısı Görev 8'de araya girecek.
+
+- **Görev 8 (bölüm sonu ve atlama): yapıldı, 2026-12-24.** `Tools/ErlikStory/check_ending.py` (`tam` ile atlamadan sonuna kadar).
+  - `BP_ToyNight`: `StartEnding` bir kez çalışır (sekans bitince ya da atlanınca), `WBP_ToygardTitle` açılır (logo, ardından "TO BE CONTINUED"), 10,5 sn sonra `L_MainMenu`.
+  - Atlama: 2 sn sonra mağaradaki `WBP_Skip` çıkar; boşluk ya da gamepad alt tuşu 1 sn basılı tutulur.
+  - Ruling: düz yazı yerine ana menüdeki logo (`T_UI_ToygardNight`) kullanıldı; `ShowTitle` ve `OnToyNightFinished` yapılmadı, işlerini `StartEnding` görüyor.
+  - Görüntü: `production/qa/evidence/erlik-son.png`. Denenmedi: tuşu gerçekten basılı tutmak, gamepad, sekansta duraklatma.
+
+- **Görev 5 (düşmek ölüm değil): yapıldı, 2026-12-24.** `Tools/ErlikStory/check_fall.py`; `once` ile totemden önceki düşmenin hâlâ öldürdüğünü denetler.
+  - Ruling: `UC_HealthComponent.Die` değişmedi. `BP_DeathZone`, bileşende `bPreventFallDeath` açıksa öldürmek yerine `bFell` yazar; `BP_ErlikStory.CheckFall` (0,1 sn) oyuncuyu geri taşır. Yalnızca düşme yakalanır, başka hasar hâlâ öldürür.
+  - Son durak kartaldan değil, oyuncunun yerdeyken 900 birimden yakın geçtiği son `ErlikPerch`'ten alınır; hiç geçmediyse totemin yeridir.
+  - `ErlikPerch_11` diğerleri gibi zeminden 130 birim yukarı alındı.
+  - Denenmedi: kılıç üstünde düşmek, elinde nesneyle düşmek.
+
+- **Son gecenin iyileştirilmesi, 2026-12-24.** Görüntü: `production/qa/evidence/erlik-son-gece-2.png`; `check_ending.py` iki yoldan geçiyor.
+  - Kase: `SM_ToyBowl` (betikle üretildi). Düşen kase artık ters dönüp duruyor.
+  - Togan: `SK_ToyTogan`, yerden başını kaldırıp elini uzatır, eli düşer. Karaltı: `SK_ToyKaralti`, eğilip elini uzatır. İkisi de Mongol modelinden Blender'da canlandırıldı.
+  - Toyda dört kişi oturuyor (`SK_Kam_SittingIdle`); Toygard ile Togan kütükte, kaseler aralarında.
+  - Kanat sesi `SW_ToyWings` üretildi. Çığlık yok; üç savaş narası farklı perdelerde kısık çalıyor.
+  - Hacimsel sis bu haritada kapatıldı: grafik ayarına göre görüntü sütlü çıkıyordu.
+  - Açık: gerçek çığlık sesi, seslerin kulakla ayarı, ortadaki sahnelerin son halini oyunda görüntülemek (editör penceresi küçültülmüştü, kareler sekans ilerletilerek alındı).
+
 ## Sonra yapılacaklar (beklemede)
 
 Kullanıcı kararı, 2026-12-23: kalan işler sonraya bırakıldı. Devamının nasıl olacağını **kullanıcı anlatacak**; o anlatmadan Görev 5-9'a başlanmaz. Anlatımı tasarım belgesiyle çelişirse anlatımı geçerlidir, önce belge ve bu plan güncellenir.
 
-- [ ] Totemden sonra yoldan düşmek ölüm olmasın (Görev 5)
-- [ ] Heykele dokunma ve toy gecesine geçiş (Görev 6)
-- [ ] Toy gecesinde kaya sabitleme sınavı (Görev 7)
-- [ ] Uyanış, yemin, "Find Ülgen", TOYGARD yazısı (Görev 8)
+Kullanıcının anlattığı, 2026-12-24 (ayrıntı tasarım belgesinin "Hikayenin özü" ve "Hikayenin devamı" bölümlerinde):
+
+- Kahramanın adı Toygard. Erlik onu gerçekten diriltti ama kullanıyor; obayı yok eden de, o gece Toygard'ı öldüren de Erlik. Amacı taştan kurtulmak.
+- **Vertical slice yalnızca obadaki son gecenin sekansıyla biter.** Sekans yalnızca izlenir, kaya sınavı çıkarıldı. Uyanış, yemin ve yıkık oba sonraki sürümdedir.
+- Erlik obanın saldırıya uğradığı anları gösterir, hedef verir ve Toygard'ı yıkık obaya gönderir. Eski "Ülgen'i bul" görevinin yerini bu alır.
+- Yıkık obada kayıp ruhlar saldırır; en yakın arkadaşı Togan'ın ruhu bilincini kazanıp olanları anlatır, bulunan iz Erlik'in kadim dostu Uluu Toyon'a bağlı bir alt tanrıya ve tanrılar arasındaki entrikalara götürür.
+- Erlik ilk oyunun sonunda taştan çıkıp kaçar, Toygard kullanıldığını o anda öğrenir; son savaş Erlik'e karşıdır ve serinin sonundadır. Yıkık oba ve sonrası bu planın dışında.
+- Bitmiş Görev 1-4 bu karardan etkilenmez. Görev 5-9 kullanıcı "başla" diyene kadar bekler.
+
+- [x] Totemden sonra yoldan düşmek ölüm olmasın (Görev 5)
+- [x] Heykele dokunma ve toy gecesine geçiş (Görev 6)
+- [ ] Son gece sekansı, yalnızca izlenir (Görev 7): kaba hali hazır, model ve sesler geçici
+- [x] Toy gecesinin sonu, TOYGARD yazısı, ana menü (Görev 8)
+- [ ] Sonraki sürüm: uyanış, yemin, "Go to your ruined camp"
 - [ ] Paketlenmiş oyunda baştan sona deneme (Görev 9)
 - [ ] Kartalın emirle dalıp düşmanı sersemletmesi ve yoldaki pusu
-- [ ] Diğer üç sınav: tut, büyüt/küçült, hepsi
+- [ ] Karar bekliyor: çıkarılan sınavlar (tut, büyüt/küçült, sabitle, hepsi) ileride kullanılacak mı?
 - [ ] Animasyonlu gerçek kartal modeli
 - [ ] Elle denenecek: totemi kılıç üstündeyken almak, 50. düşmanı normal vuruşla öldürmek, heykele yolu kendin yürümek
 - [ ] Bakılacak: kılıç yol boyunca her saniye çağrılıyor, kartalla birlikte kalabalık mı?

@@ -1,8 +1,8 @@
 # Erlik ve Toy Gecesi — Tasarım Belgesi
 
-**Haritalar:** `Stand_Arena1` (tutorial, arena, heykel), `Oba_L` (toy gecesi)
-**Durum:** Onaylandı (kullanıcı, 2026-12-23)
-**Karar kayıtları:** `design/wayfinder/hayal-dunyasi/map.md`
+**Haritalar:** `Stand_Arena1` (tutorial, arena, heykel), `L_ToyNight` (toy gecesi)
+**Durum:** Onaylandı (kullanıcı, 2026-12-23); hikaye güncellendi (kullanıcı, 2026-12-24)
+**Karar kayıtları:** `design/wayfinder/hayal-dunyasi/map.md` (2026-12-23 tarihli; hikayede çelişirse bu belge geçerlidir)
 
 **[Ö]** işareti Claude'un önerisi demektir: kullanıcı ayrıca karar vermedi, değiştirilebilir. İşaretsiz kurallar kullanıcının kararıdır ya da onayladığı taslaktandır.
 
@@ -10,25 +10,68 @@
 
 ## 1. Overview
 
-Stand_Arena'nın tamamı, 50 düşman dahil, tutorialdır. 50. düşman düşünce oyuncu bir totem elde eder. Totem sayesinde taşa hapsedilmiş tanrı Erlik kartala dönüşür ve oyuncunun üstadı olur. Oyuncu "Erlik'e git" göreviyle heykele yürür, dokunur ve obasının yok edildiği toy gecesine girer. Orada obje gücünü o gecenin içinde kullanır, uyanınca intikam yemini eder. Asıl hikaye, yani diğer tanrılardan intikam, burada başlar.
+Stand_Arena'nın tamamı, 50 düşman dahil, tutorialdır. 50. düşman düşünce oyuncu bir totem elde eder. Totem sayesinde taşa hapsedilmiş tanrı Erlik kartala dönüşür ve oyuncunun üstadı olur. Oyuncu, yani Toygard, "Erlik'e git" göreviyle heykele yürür, dokunur ve obasının yok edildiği toy gecesine girer. Son geceyi izler; bu sekansta oynanış yoktur. **Vertical slice (bu sürüm) obadaki son gecenin sekansıyla biter.** Uyanış, yemin ve yıkık obaya gidiş sonraki sürümdedir. Oyuncu bu sürümde bilmez, ama obayı yok eden Erlik'in kendisidir.
 
 **Neden:** Bugün 50 düşman anlamı olmayan bir sayı. Bu bölüm onu, oyuncunun neden savaştığını öğrendiği ana çevirir.
 
 ### Hikayenin özü
 
-- Bizi ve obamızdaki toyu diğer tanrılar öldürdü. Erlik bizi mağarada diriltti ve obje manipülasyonu gücünü verdi. Açılıştaki "uyan" sözü onundur **[Ö]**.
-- Erlik, Ülgen'e başkaldırdığı için taşa hapsedildi. Arenadaki düşmanlar o tanrıların askerleridir.
-- Erlik bizi seçti, çünkü biz de intikamımızı alamadan öldük **[Ö]**. Hikayeyi kendi tarafından anlatır; tamamen doğru olup olmadığı bu sürümde açık kalır **[Ö]**.
+Kahramanın adı **Toygard**'dır.
+
+**Gerçek (oyuncu bu sürümde öğrenmez):**
+
+- Obayı ve toyu **Erlik** yok etti. O gece Toygard'ı öldüren de odur; sonra onu kendisi diriltti.
+- Erlik, Toygard'ı mağarada gerçekten diriltti ve ona obje manipülasyonu gücünü verdi. Bu yalan değildir. Açılıştaki "uyan" sözü onundur **[Ö]**.
+- Erlik, Ülgen'e başkaldırdığı için taşa hapsedildi.
+- Erlik'in asıl amacı **taştan kurtulmak**. Çok şeyi önceden planladı ve Toygard'ı bunun için kullanıyor.
+
+**Planın işleyişi [Ö]:**
+
+- Mührü Erlik kendisi kıramaz; ancak ölüp dirilmiş bir insan kırabilir. Toygard'ı bu yüzden öldürüp diriltti.
+- Toygard'ın bunu isteyerek yapması gerekir. Erlik obayı onda intikam isteği doğurmak için yok etti.
+- Her görev mührü biraz daha kırar: 50 düşmandan sonra kartal taştan çıkabilir, yeminde heykel çatlar.
+- Erlik taştayken obaya kendisi gidemedi, ona hizmet edenleri gönderdi.
+
+**Erlik'in anlattığı (yalan):**
+
+- Obayı ve toyu diğer tanrılar yok etti, Toygard'ı da onlar öldürdü; ikisinin düşmanı aynıdır.
+- Arenadaki düşmanlar o tanrıların askerleridir. Gerçekte kim oldukları açık sorudur.
+- Toygard'ı, o da intikamını alamadan öldüğü için seçti **[Ö]**.
+
+### Hikayenin devamı
+
+1. Erlik obanın saldırıya uğradığı anları gösterir, Toygard'a bir hedef verir ve onu yıkık obaya gönderir. Bu sürüm, saldırının gösterildiği son gece sekansıyla biter; hedef ve yıkık oba sonraki sürümdedir.
+2. **Yıkık oba.** Toygard her yerde ölüm ve vahşet görür. O geceden kalan çığlıkları duyar; güzel ve acı eski anıları canlanır.
+3. **Kayıp ruhlar.** Çığlıkların arasında kayıp ruhlar da vardır ve Toygard'a saldırırlar. Saldıranlardan birinin en yakın arkadaşı **Togan**'ın ruhu olduğu sonradan anlaşılır. Togan, Ramazan'ın hikayesinden (Bengü Yurdun Destanı V4) alınan karakterdir; orada 16 yaşında bir çıraktır, burada ölmüş bir arkadaştır.
+4. **Togan'ın ruhu.** Bilincini kazanır, o gece olanları ayrıntısıyla anlatır ve obada Toygard'a ilk yol gösteren o olur. Saldırıyı kimin emrettiğini **bilmez**.
+   - Kendini hatırlamaz; Toygard adını söyleyince bilincini kazanır. Toygard onu obada bulduğu iki kaseden ve iki düğümlü ipten tanır **[Ö]**.
+   - Saldıranları görmüştür ve nasıl göründüklerini anlatır **[Ö]**.
+   - Kartalı görünce huzursuz olur ama nedenini söyleyemez **[Ö]**.
+5. **Yabancı iz.** Obada oraya ait olmaması gereken, bir tanrıyı belli eden bir şey bulunur. Ne olduğu önemli değildir. İz, Erlik'in kadim dostu **Uluu Toyon**'a bağlı bir alt tanrıya çıkar. Bu dostluk oyunun kurgusudur, kaynaklarda bulunmadı.
+   - Toygard bağı ilk başta bilmez; izi Erlik'in anlattığı düşman tanrılardan birinin sanır **[Ö]**.
+   - Obaya saldıranlar bu alt tanrının adamlarıdır **[Ö]**.
+6. **Veda.** Togan obada Toygard'la vedalaşır, yolun devamına katılmaz. İz bulunduktan sonra gider **[Ö]**.
+7. **Entrikalar.** Toygard izi araştıra araştıra tanrılar arasındaki entrikaların içine girer. Hikayenin ortası budur.
+8. **Gerçek ve ilk oyunun sonu.** Erlik bu oyunun sonunda taştan çıkar ve kaçar. Toygard kullanıldığını o anda öğrenir.
+   - Bu oyunun son dövüşü Uluu Toyon'a bağlı alt tanrıyladır. Toygard onu yenince intikamını aldığını sanır, ama mührün son parçasını kırmış olur **[Ö]**.
+   - Toy gecesi bir kez daha görünür; bu kez Toygard'ı öldürenin Erlik olduğu bellidir **[Ö]**.
+9. **Son savaş** Erlik'e karşıdır ve serinin sonundadır. Ayrıntısı henüz planlanmadı.
+
+**Açık sorular (kullanıcı anlatacak):**
+
+- Planın işleyişi yukarıdaki öneri gibi mi olsun?
+- Uluu Toyon'a bağlı alt tanrı kim?
+- Mührü kıran son iş yukarıdaki öneri gibi alt tanrıyı yenmek mi olsun?
 
 ### Hedef olmayanlar
 
 - Yeni bir oyuncu gücü eklemek. Güç zaten obje manipülasyonudur.
 - Mağara derslerini yeniden yapmak.
-- Yeminden sonraki bölümü (Ülgen) yapmak.
+- Son geceden sonraki bölümleri (uyanış ve yemin, yıkık oba, gerçeğin ortaya çıkması, son savaş) yapmak.
 
 ### Kaçınılacak olan
 
-- Uzun, kontrolsüz ara sahne ya da ekranda ders metni. Oyuncu hikayeyi oynarken duyar.
+- Son gece sekansı dışında uzun, kontrolsüz ara sahne ya da ekranda ders metni. Son gecenin yalnızca izlenmesi kullanıcının kararıdır (2026-12-24).
 - Kartalın düşmanları oyuncunun yerine öldürmesi.
 
 Bu iki başlıktaki sınırlar, 3.6'daki öldürmeme kuralı dışında, Claude'un önerisidir **[Ö]**.
@@ -39,7 +82,9 @@ Bu iki başlıktaki sınırlar, 3.6'daki öldürmeme kuralı dışında, Claude'
 
 > "Bu gücün sahibi beni buldu. Benimle aynı düşmanlardan intikam istiyor."
 
-Kahramanın yolculuğu: sıradan dünya (tutorial), çağrı (totem), üstatla karşılaşma (kartal), yola çıkış (heykele yürüyüş), eşik (dokunuş), sınavlar (toy gecesi), yemin.
+Oyuncu bu sürümde Erlik'e güvenir. Yalan açıklanmaz; yalnızca sonradan anlam kazanacak küçük ipuçları verilir **[Ö]**.
+
+Kahramanın yolculuğu: sıradan dünya (tutorial), çağrı (totem), üstatla karşılaşma (kartal), yola çıkış (heykele yürüyüş), eşik (dokunuş), yıkım (toy gecesi). Yemin sonraki sürümdedir.
 
 ---
 
@@ -73,34 +118,38 @@ Heykel Erlik'in taştaki bedenidir, kıpırdamaz; konuşurken gözleri ve krista
 
 ### 3.4 Toy gecesi
 
-Önce ateşler, otağlar ve sofra; sonra gök yarılır, tanrılar saldırır. Oyuncu olanları değiştiremez, oba yine yanar.
+Önce ateşler, otağlar ve sofra; sonra gök yarılır, tanrılar saldırır. Oyuncu olanları değiştiremez, oba yine yanar. Bu, Erlik'in gösterdiği halidir: obanın yok edilişi gerçek, saldıranların tanrılar olması yalandır.
 
-**Üstat burada da yanındadır.** Kartal toy gecesinde görünür, her sınavın başına konar, ne yapılacağını hareketiyle ve kısa sözüyle öğretir **[Ö]**. Toy gecesinde savaşmaz; kılıçla uçma da yoktur **[Ö]**.
+Son gece **yalnızca izlenir**; oyuncu kontrol etmez, sınav yoktur. Saldırı **hayal meyal** gösterilir: oyuncu olanı net görmez, kopuk kopuk hatırlar. Her görüntü dumandan çıkar, birkaç saniye kalır, dumana karışır. Sahne sırası (kullanıcı onayladı, 2026-12-24), yaklaşık 50 sn:
 
-| Sınav | Oyuncu ne yapar | Ne zaman yapılır |
+| Süre | Görüntü | Ses ve replik |
 |---|---|---|
-| Tut | Yıkılan otağın direklerini kaldırıp yol açar | Sonra |
-| Büyüt / küçült | Kalkanı büyütüp gökten yağan ateşe siper eder | Sonra |
-| **Sabitle** | Düşen kayaları havada dondurur | **İlk parça** |
-| Hepsi | Tanrıların muhafızını ezer | Sonra |
+| 0-10 sn | Karanlıkta ateş, çevresinde yüzü seçilmeyen insan gölgeleri, yan yana iki kase | Uzaktan kahkaha, kopuz. "Bak. Son mutlu gecen." |
+| 10-15 sn | Kasedeki su titrer, ateş söner gibi olur | Müzik kesilir, sessizlik |
+| 15-25 sn | Gök yarılır, soğuk ışık iner; içinde yalnızca dev siluetler | Derin uğultu. "Dua ettiklerin geldi." |
+| 25-38 sn | Kısa parçalar: yanan otağ, çadır bezine vuran koşan gölgeler, devrilen sancak, düşüp dönen kase | Boğuk çığlıklar, kalp atışı. "Onları kurtaramazsın. Ben de denedim." |
+| 38-46 sn | Toygard'ın gözünden, yerden bakış; Togan'ın gölgesi elini uzatır, dumanda kaybolur | Çığlıklar uzaklaşır, kalp yavaşlar |
+| 46-50 sn | Üstüne yüzü görünmeyen bir karaltı eğilir, karanlık | Son kalp atışı, kanat sesi |
 
-**Sabitle sınavının kuralı [Ö]:**
+- Görünüm: yoğun duman, bulanık kenarlar, soluk ve neredeyse tek renk; yalnızca ateş canlıdır. Kesme yerine duman geçişi ve ağır çekim.
+- Hiçbir yüz görünmez; insanlar ve saldıranlar siluettir.
+- Sondaki kanat sesi Erlik'in kartalını sezdirir; açıklanmaz.
+- Önce geçici model ve seslerle kaba hali kurulur.
 
-1. Yolun ortasında ateş dolu bir yarık vardır, atlayarak geçilemez.
-2. Yarığın üstüne tek tek kaya düşer. Düşeceği yer önceden yerde gölgeyle belli olur.
-3. Oyuncu kayayı düşerken tutar ve TAB ile sabitler. Sabitlenen kaya basamak olur ve yerinde kalır.
-4. Üç basamak yarığı geçmeye yeter. Yere çarpan kaya kırılır, yenisi düşer; kaya bitmez.
-5. Sınavın başında kartal ilk kayanın gölgesine konup kalkar ve kısa bir sözle ne yapılacağını anlatır. Oyuncu iki kaya kaçırırsa bir kayayı havada kendisi yakalar; o kaya basamak olarak kalır. Yardım, her iki kaçırmada bir yinelenir.
-6. Tek bir kayayı uzatıp yarığın üstüne sabitlemek de geçerli çözümdür. Mağarada öğrenileni kullanan oyuncu cezalandırılmaz.
+**Sınavlar bu sürümden çıkarıldı.** Tut, büyüt/küçült, sabitle ve hepsi sınavlarının ileride başka bir yerde kullanılıp kullanılmayacağı kararlaştırılmadı. Kaya sınavının ayrıntılı kuralları bu belgenin git geçmişindedir (`4e56422`).
 
-Karşıya geçince oba tamamen yanar, oyuncu kendi ölümünü görür ve ekran kararır.
+Sonda oba tamamen yanar, oyuncu kendi ölümünü görür ve ekran kararır. Öldürenin kim olduğu görünmez **[Ö]**.
 
-### 3.5 Uyanış, yemin ve bölüm sonu
+### 3.5 Bölüm sonu (vertical slice)
+
+1. Oba tamamen yanar, oyuncu kendi ölümünü görür, ekran kararır (3.4).
+2. TOYGARD logosu, ardından siyah üstünde "TO BE CONTINUED" (devam edecek) yazısı, sonra ana menü gelir (kullanıcı onayladı, 2026-12-24). Yeni görev çıkmaz, oyuncu heykele dönmez.
+
+#### Sonraki sürüm: uyanış ve yemin
 
 1. Oyuncu heykelin önünde, eli taşın üstünde uyanır.
 2. Erlik "Kimin kanını istiyorsun?" der. Oyuncu tek tuşla elini taşa bastırır.
-3. Heykel çatlar, gözleri parlar. **"Ülgen'i bul"** görevi çıkar.
-4. TOYGARD yazısı, ardından ana menü. Bu sürüm burada biter.
+3. Heykel çatlar, gözleri parlar. Erlik, Toygard'ı yıkık obasına gönderir ve **"Yıkık obaya git"** görevi çıkar.
 
 ### 3.6 Kartal savaşta (ikinci adım)
 
@@ -123,8 +172,8 @@ Ton taslağı **[Ö]**:
 | Dokununca | "Uyan. Bu kez gerçekten." |
 | Toy başlarken | "Bak. Son mutlu gecen." |
 | Tanrılar saldırınca | "Dua ettiklerin geldi." |
-| Oba yanarken | "Onları kurtaramazsın. Ben de denedim." |
-| Uyanınca | "Kimin kanını istiyorsun?" |
+| Oba yanarken | "Onları kurtaramazsın. Ben de denedim." (yalan; sonradan anlam kazanır) |
+| Uyanınca (sonraki sürüm) | "Kimin kanını istiyorsun?" |
 
 ---
 
@@ -149,11 +198,10 @@ Bu tablodaki bütün kurallar Claude'un önerisidir **[Ö]**.
 | Oyuncu totemi almadan uzaklaşır | Totem yerinde kalır, ışığı uzaktan görünür |
 | Oyuncu son düşmanla aynı anda ölür | Ölüm geçerlidir, bugünkü yeniden başlama çalışır |
 | Totemden sonra yoldan düşer | Ölmez; kartalın son durağına döner. 50 düşman baştan istenmez |
-| Toy gecesinde ateşe düşer ya da kaya çarpar | Ölmez; yarığın başına döner, sabitlenen kayalar kalır |
 | Oyuncu uçan kılıçla heykele gider | İzin verilir; kartal en yakın durağa geçer. Dokunmak için iner |
 | Oyuncu pusuda ölür (ikinci adım) | Son duraktan başlar, pusu yeniden kurulur |
-| Oyuncu duraklatır | Kayalar, kartal ve replikler durur |
-| Oyuncu sahneyi atlamak ister | Kontrolsüz anlar bugünkü atlama tuşuyla geçilir, yemin atlanamaz |
+| Oyuncu duraklatır | Kartal, son gece sekansı ve replikler durur |
+| Oyuncu sahneyi atlamak ister | Kontrolsüz anlar bugünkü atlama tuşuyla geçilir; yemin atlanamaz (sonraki sürüm) |
 
 ---
 
@@ -166,10 +214,10 @@ Bu tablodaki bütün kurallar Claude'un önerisidir **[Ö]**.
 | `BP_StandGameMode` (`TryStartMatch`) | İçinde `BP_CutsceneDirector` olmayan her haritada maçı kendiliğinden başlatıyor | Toy gecesinde maç, sayaç ve TIME'S UP başlamamalı |
 | Heykel bölgesindeki görünmez duvarlar | `BlockingVolume3` ve çevrede büyük hacimler var; yürüyüşü kesip kesmedikleri denenmedi | Yolu kesiyorlarsa totemden sonra açılmalı |
 | `BP_EnemySpawner`, `BP_ArenaTrigger` | Arena girişinde düşman üretimi başlıyor | 50'den sonra durmalı ve yeniden başlamamalı |
-| `BP_Telekinezi` | Tutma, ölçekleme, TAB ile sabitleme hazır | Değişmez; düşen kayada denenmeli |
+| `BP_Telekinezi` | Tutma, ölçekleme, TAB ile sabitleme hazır | Değişmez |
 | Ölüm yolu (`UC_HealthComponent`, `BP_DeathZone`, `WBP_Restart`) | Düşünce ölüm ve yeniden başlama | Totemden sonra son durağa döndürmeli |
 | `Oba_L` | Neredeyse boş; `MapsToCook` listesinde yok | Yerleşim kurulmalı; paketlemeye girmeli |
-| `BP_CutsceneDirector` | `Stand_Arena1` açılınca giriş sinematiği başlıyor | Uyanışta **yeniden başlamamalı** |
+| `BP_CutsceneDirector` | `Stand_Arena1` açılınca giriş sinematiği başlıyor | Sonraki sürümde, uyanışta **yeniden başlamamalı** |
 | Obanın modelleri | Otag, OtagRoyal, Tent, CampfireCauldron, Cart, Banner var | Hazır |
 | Totem modeli | Yok | İlk parçada küçültülmüş BalbalGuardian (CrimsonMedallion aslında halı) |
 | Kartal modeli | Projede bulunamadı | İlk parçada geçici model; sonra uçma, konma, bekleme animasyonlu |
@@ -180,7 +228,7 @@ Bu tablodaki bütün kurallar Claude'un önerisidir **[Ö]**.
 
 | Yol | Artısı | Eksisi | Sonuç |
 |---|---|---|---|
-| Baştan sona ince tur, tek sınav | Hikayenin çalıştığını erken gösterir | Her parça önce kaba görünür | **Seçildi** |
+| Baştan sona ince tur | Hikayenin çalıştığını erken gösterir | Her parça önce kaba görünür | **Seçildi**; tek sınav 2026-12-24'te çıkarıldı |
 | Önce yalnızca görev ve yürüyüş | En hızlısı, bozuk geçişi düzeltir | Toy gecesi denenemez | Elendi |
 | Dört sınavı birden yapmak | Bütün deneyim bir arada | Hata geç fark edilir | Elendi |
 
@@ -198,10 +246,6 @@ Bütün değerler başlangıç önerisidir **[Ö]**, denenerek değişir.
 |---|---|---|---|
 | Hedef düşman sayısı | 50 | 20-50 | Tutorialın uzunluğu |
 | Kartalın ilerleme mesafesi | 600 birim | 300-1200 | Yürüyüşün temposu |
-| Kayalar arası süre | 4 sn | 2-6 | Sınavın baskısı |
-| Gölge uyarısı | 1,5 sn | 1-3 | Tepki süresi |
-| Gereken basamak | 3 | 2-5 | Sınavın uzunluğu |
-| Yardım için kaçırılan kaya | 2 | 1-4 | Takılma |
 | Sersemletme (ikinci adım) | 3 sn | 2-5 | Dalışın gücü |
 | Dalış beklemesi (ikinci adım) | 8 sn | 5-15 | Dalışın sıklığı |
 
@@ -212,7 +256,6 @@ Bütün değerler başlangıç önerisidir **[Ö]**, denenerek değişir.
 ### Yapımdan önce
 
 - [ ] Savaş alanından heykelin platformuna yürünebildiği oyunda denendi. Önce görünmez duvarlara (`BlockingVolume`) bakıldı. Yol kapalıysa açılması işe eklendi.
-- [ ] Düşen bir nesnenin tutulup TAB ile sabitlenebildiği ve üstünde durulabildiği denendi.
 
 ### İlk parça
 
@@ -222,13 +265,11 @@ Bütün değerler başlangıç önerisidir **[Ö]**, denenerek değişir.
 - [ ] Yoldan düşünce oyuncu son durağa döner, 50 düşmanı baştan öldürmez.
 - [ ] Heykele dokununca toy gecesi başlar, yükleme ekranı görünmez.
 - [ ] Toy gecesinde düşman sayacı, süre ve TIME'S UP görünmez.
-- [ ] Kartal toy gecesinde görünür ve Sabitle sınavını başında öğretir.
-- [ ] Yarık, üç basamakla da tek uzatılmış kayayla da geçilebilir.
-- [ ] Üç kaya sabitlenince yarık geçilebilir. Hiç yapamayan oyuncu da kartalın yardımından sonra sınavı bitirebilir.
-- [ ] Uyanışta giriş sinematiği baştan oynamaz.
-- [ ] Yemin tuşa basmadan tamamlanmaz; ardından TOYGARD yazısı ve ana menü gelir.
+- [ ] Son gece sekansı oyuncu girdisi olmadan baştan sona oynar ve atlama tuşuyla geçilebilir.
+- [ ] Hiçbir replik ya da görev yazısı obayı Erlik'in yok ettiğini açıkça söylemez.
+- [ ] Son gece sekansı bitince TOYGARD yazısı, "TO BE CONTINUED" yazısı ve ana menü sırayla gelir; heykele dönülmez, yeni görev çıkmaz.
 - [ ] 50. düşmandan ana menüye kadar bütün akış paketlenmiş oyunda da takılmadan oynanır.
-- [ ] Totem, kartal, toy gecesi ve yemin ekranlarının görüntüleri `production/qa/evidence/` içinde saklanır.
+- [ ] Totem, kartal, toy gecesi ve bölüm sonu ekranlarının görüntüleri `production/qa/evidence/` içinde saklanır.
 
 ### İkinci adım
 
