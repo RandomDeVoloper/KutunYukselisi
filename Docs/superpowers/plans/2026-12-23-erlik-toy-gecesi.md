@@ -233,4 +233,25 @@ assert gamemode["bMatchOver"] is True
   - Ruling: totemi yalnızca oyuncunun o an yönettiği karakter ya da kılıç alır; boş duran kılıç alamaz.
   - Denenmedi: totemi uçan kılıcın üstündeyken almak ve düşmanı normal vuruşla öldürmek (testte boşluğa düşürülüyor).
   - Not: `screenshot()` editör sahnesini çeker, PIE aktörlerini göstermez. Testler giriş sahnesini geçici 2 sn yapar.
-- **Sırada:** Görev 4 (`WBP_ErlikStory` dahil).
+- **Kılıç (kullanıcı isteği, başka oturum):** totem alınınca uçan kılıç oyuncunun yanına gelir (`0f08eb5`, `check_sword.py`).
+- **Görev 4:** bitti (`6d7801a`); `check_eagle.py` geçiyor. İlk değişiklikten sonra bir kez PIE erken kapandığı için kaldı, ardından iki kez üst üste geçti.
+  - Ruling: `ErlikPathGate` yapılmadı; heykele üç yoldan ve kılıçla da çıkılabiliyor, dokunma zaten yalnızca Stage 2'de çalışacak. Yanlışsa bedeli, oyuncunun heykele erken ulaşıp bir şey bulamamasıdır.
+  - Ruling: kartal heykelin gözünden değil, heykel yönünde 4500 birimden belirir; gerçek uzaklıktan uçuş 10 sn'yi aşardı.
+  - Ruling: 50. düşman testi ortak `scenario.py` başlangıcını kullanır.
+  - Yeni replikler taslak: "Fifty souls. Enough to wake me." ve "Follow me."
+  - `FadeTo` ve `ShowTitle` henüz yok; Görev 6 ve 8'de eklenecek.
+
+## Sonra yapılacaklar (beklemede)
+
+Kullanıcı kararı, 2026-12-23: kalan işler sonraya bırakıldı. Devamının nasıl olacağını **kullanıcı anlatacak**; o anlatmadan Görev 5-9'a başlanmaz. Anlatımı tasarım belgesiyle çelişirse anlatımı geçerlidir, önce belge ve bu plan güncellenir.
+
+- [ ] Totemden sonra yoldan düşmek ölüm olmasın (Görev 5)
+- [ ] Heykele dokunma ve toy gecesine geçiş (Görev 6)
+- [ ] Toy gecesinde kaya sabitleme sınavı (Görev 7)
+- [ ] Uyanış, yemin, "Find Ülgen", TOYGARD yazısı (Görev 8)
+- [ ] Paketlenmiş oyunda baştan sona deneme (Görev 9)
+- [ ] Kartalın emirle dalıp düşmanı sersemletmesi ve yoldaki pusu
+- [ ] Diğer üç sınav: tut, büyüt/küçült, hepsi
+- [ ] Animasyonlu gerçek kartal modeli
+- [ ] Elle denenecek: totemi kılıç üstündeyken almak, 50. düşmanı normal vuruşla öldürmek, heykele yolu kendin yürümek
+- [ ] Bakılacak: kılıç yol boyunca her saniye çağrılıyor, kartalla birlikte kalabalık mı?
