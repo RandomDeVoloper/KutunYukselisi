@@ -1,4 +1,4 @@
-"""Son gece atlaninca TOYGARD yazisi bir kez cikar, ardindan ana menu acilir.
+"""Son gece atlaninca TOYGARD yazisi bir kez cikar, sonra "devam edecek" yazisi, sonra ana menu.
 
 L_ToyNight acikken calistirilir. Tus basili tutma betikle verilemedigi icin bSkipRequested yazilir.
 `tam` ile calistirilirsa atlamadan 50 saniyenin sonunu bekler.
@@ -15,6 +15,12 @@ def director():
 
 def ending():
     return get(director(), 'bEnding')['bEnding']
+
+
+def opacity(name):
+    """Bitis ekranindaki bir parcanin gorunurlugu (0-1)."""
+    part = get(get(director(), 'titleScreen')['titleScreen'], name)[name]
+    return get(part, 'renderOpacity')['renderOpacity']
 
 
 def main():
@@ -35,6 +41,8 @@ def main():
     time.sleep(3)
     assert 'L_ToyNight' in world(), 'yazi gorunmeden menu acildi'
     assert get(director(), 'titleCount')['titleCount'] == 1, 'yazi sayisi bir degil'
+    assert wait(lambda: opacity('continued') > 0.9, 8, 0.2), 'devam edecek yazisi gorunmedi'
+    assert opacity('logo') < 0.05, 'logo yazinin altinda kaldi'
     assert wait(lambda: 'L_MainMenu' in world(), 8), 'menu acilmadi: %s' % world()
 
 
