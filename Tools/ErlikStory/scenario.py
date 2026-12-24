@@ -29,6 +29,8 @@ def reach_fifty(fall=False):
 
     assert wait(in_arena, 12), 'mac baslamadi'
     assert wait(lambda: len(enemies()) >= 2, 8), 'dusman dogmadi'
+    # havadayken olen 50. dusmanin totemi oyuncunun tam altina duser ve hemen alinir
+    assert wait(lambda: location(player())[2] < 1650, 5, 0.1), 'oyuncu yere inmedi'
     if fall:
         move_together(enemies()[:2], [(26000, 0, -3400), (26300, 0, -3400)])
     assert wait(lambda: get(story(), 'stage')['stage'] >= 1, 8), 'totem asamasi baslamadi'
