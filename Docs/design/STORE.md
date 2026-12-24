@@ -254,7 +254,93 @@ Mağaza sayfalarındaki etiketlerle ortak sayı, 2026-12-24: Blade & Sorcery 11,
 - Görsellerde yazı olmaması öneriliyor, yoksa her dil için yeniden hazırlanır.
 - Dış bağlantı, Steam arayüzünü taklit eden görsel ve başka oyunların reklamı yasak.
 
-## Henüz başlanmayanlar: UNKNOWN
+## Fragman: plan APPROVED (2026-12-24), çekim yapılmadı
 
-- Fragman
-- Çıkış tarihi gösterimi
+40 saniyelik oynanış fragmanı. Logo ya da hikâyeyle değil, kancayla açılır.
+
+| Süre | Sahne | Neyi gösteriyor | Ses |
+|---|---|---|---|
+| 0:00–0:02 | Asker oyuncuya koşuyor, havada yakalanıyor, küçülüp yok oluyor | Kanca | Koşu, ani sessizlik, ezilme |
+| 0:02–0:05 | Kırık köprüde parça tutuluyor ve uçurumun üstünde uzuyor | Aynı güç yol da açıyor | Müzik başlar |
+| 0:05–0:07 | Oyuncu uzayan parçanın üstünden koşup geçiyor | Sonuç | Ayak sesi |
+| 0:07–0:10 | Mağarada iki sandık havada sabitleniyor, oyuncu üstüne zıplıyor | Sabitleme | Her sabitlemede bir vuruş |
+| 0:10–0:13 | Balta fırlıyor, askere saplanıyor, ele geri dönüyor | İkinci silah | Savrulma, isabet |
+| 0:13–0:17 | Arenada askerler dört yandan geliyor, sayaç görünüyor | Tehdit | Savaş davulu |
+| 0:17–0:21 | Kılıç zihinle yönetiliyor, büyüyor, kalabalığın içinden geçiyor | Gücün silaha etkisi | Müzik yükselir |
+| 0:21–0:24 | Ay ışığında Erlik heykeli | Dünya, kısa nefes | Müzik kısılır, rüzgâr |
+| 0:24–0:27 | Uçan kılıçla arenanın üstünden geçiş ⚠ | Hareket | Müzik geri gelir |
+| 0:27–0:35 | 7–8 hızlı kesme: ezme, büyütme, balta, kılıç, kaçış | Zirve | Kesmeler ritme oturur |
+| 0:35–0:40 | Son asker eziliyor, ses kesiliyor, mavi gecede TOYGARD logosu | Kapanış | Tek vuruş, rüzgâr |
+
+⚠ Uçan kılıç yayın sürümünde düzgün çalışmıyorsa yerine dev kaya büyütme sahnesi gelir.
+
+### Kurgu kuralları (bizim)
+
+- İlk 5 saniye ses olmadan anlaşılmalı.
+- Ekrana yazı konmaz.
+- HUD açık; kontrol listesi ve öğretici panelleri görünmez.
+- Siyah ekran yok. Steam videodan 1'er saniyelik 6 parça alıp otomatik mini fragman yapıyor.
+- İlk fragmanda uzuv kopması yok.
+- Zayıf sahne atılır; fragman 30 saniyede bitebilir.
+
+### Ortak çekim
+
+1920 x 1080, 60 FPS. Her sahnenin başında ve sonunda 1 saniye boşluk.
+
+| Çekim | Nerelerde kullanılır |
+|---|---|
+| Askeri ezme | Fragman açılışı ve kapanışı, 2. ekran görüntüsü |
+| Köprü | Fragman, 1. ekran görüntüsü, GIF 1 |
+| Havada sandıklar | Fragman, 4. ekran görüntüsü, GIF 2 |
+| Balta | Fragman, 6. ekran görüntüsü |
+| Kalabalık | Fragman, 3. ekran görüntüsü |
+| Kılıç | Fragman, GIF 3 |
+| Heykel | Fragman, 7. ekran görüntüsü |
+| Uçan kılıç ⚠ | Fragman, yedek ekran görüntüsü |
+| Hedef kuklası | Yalnızca 5. ekran görüntüsü |
+
+### Fragman kontrolleri
+
+- [ ] **Müzik:** Kullanılan parçanın ticari kullanım izni var. Projedeki müziklerin lisansı bilinmiyor.
+- [ ] **Akıcılık:** Arena çekiminde takılma yok. 2026-12-23 ölçümünde dövüş 35–41 FPS'ti.
+- [ ] **Mini fragman:** Yüklemeden sonra Steam'in ürettiği 6 saniyelik video izlendi.
+
+[Valve](https://partner.steamgames.com/doc/store/trailer), 2026-12-24'te okundu: en fazla 1920 x 1080; 30 ya da 60 FPS; en az 5.000 Kbps; .mp4, .mov ya da .wmv; H.264 ve AAC tercih ediliyor; ses 44 ya da 48 kHz. İlk iki fragman ekran görüntülerinden önce görünür. Video dönüştürülürken oyun yayınlanamaz.
+
+## Çıkış tarihi: takvim APPROVED (2026-12-24), Steamworks'e girilmedi
+
+- **Sayfa:** 1 Mart 2027'de açılır.
+- **Gösterilen tarih:** "Coming Soon". Oyunun çıkış tarihi henüz belli değil.
+- **Demo:** 14–21 Haziran 2027 Next Fest.
+- **Sonraki adım:** Next Fest'ten sonra kapsam netleşince çeyrek, bitişe yaklaşınca kesin gün gösterilir.
+
+| Tarih (2027) | İş | Kaynak |
+|---|---|---|
+| Ocak başı | Steamworks kaydı ve vergi formu; doğrulama 30 güne kadar sürebiliyor | Valve |
+| Ocak | Kamera, ezme anı ve ⚠ maddelerin denenmesi, çekimler | Bizim |
+| 12 Şubat | Capsule, ekran görüntüleri ve fragman hazır | Bizim |
+| 18 Şubat | Sayfa incelemeye gönderilir, en az 7 iş günü önce | Valve |
+| **1 Mart** | **Sayfa açılır** | Bizim |
+| 25 Nisan | Next Fest kaydı için son gün | Valve |
+| 10 Mayıs | Demo basın ön gösterimine yetişecekse inceleme için son gün | Valve |
+| 24 Mayıs | Demo ve gerekli her şey için son inceleme günü | Valve |
+| **14–21 Haziran** | **Next Fest** | Valve |
+| Sonrası | Oyunun çıkışı | Belirsiz |
+
+Next Fest son tarihleri Pasifik saatine göre. Bir gün erken bitirilmeli.
+
+### Takvim kontrolleri
+
+- [ ] **25 Nisan'dan önce karar:** Demo Haziran'a sağlam yetişiyor mu? Her oyun Next Fest'e yalnızca bir kez katılabiliyor. Yetişmiyorsa sonraki festivale bırakılır.
+- [ ] **Demodan sonrası:** Tam oyunun demoya ek olarak ne sunacağı belli.
+- [ ] **Tarihler:** Kayıttan önce Valve takvimi yeniden okundu. Şubat 2027 Next Fest iptal edildi, takvim değişebiliyor.
+
+### Valve kuralları
+
+2026-12-24'te okundu: [Coming Soon](https://partner.steamgames.com/doc/store/coming_soon), [tarihler](https://partner.steamgames.com/doc/store/release_dates), [etkinlik takvimi](https://partner.steamgames.com/doc/marketing/upcoming_events), [Haziran Next Fest](https://partner.steamgames.com/doc/marketing/upcoming_events/nextfest/june_2027), [ücret](https://partner.steamgames.com/doc/gettingstarted/appfee).
+
+- Sayfa, çıkıştan önce en az iki hafta açık kalmalı.
+- "Coming Soon" gösteren oyun, daha belirli tarih gösterenlerin arkasında listelenir.
+- Çıkış tarihi son iki haftada değiştirilemez.
+- Oyun, katıldığı Next Fest bitmeden yayınlanamaz.
+- Oyun başına 100 dolar ücret iade edilmez, oyun 1.000 dolar gelire ulaşınca geri ödenir. Kayıt, ödeme ve vergi formu proje sahibinin işidir.
