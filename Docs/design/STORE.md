@@ -27,7 +27,7 @@ Neden: Steam'de Türk mitolojisi kullanan başka oyunlar var (*The Wolf of Tengr
 
 - Kılıçla uçma ve düşmanın silahını kapma: güncel sürümde çalıştıkları doğrulanmadı. Kılıçla uçma uzun açıklamada ⚠ ile duruyor.
 - Nesneyi düşmana fırlatma: 2026-12-22 notunda sağ tık hatası açık görünüyor.
-- Erlik'in ihaneti: hikaye sürprizi.
+- Hikâyenin ilerisi: mağaza metni yalnızca başlangıcı anlatır.
 
 ## Capsule: fikir APPROVED (2026-12-24), görsel henüz yok
 
@@ -240,7 +240,7 @@ Mağaza sayfalarındaki etiketlerle ortak sayı, 2026-12-24: Blade & Sorcery 11,
 
 ### Uzun açıklama kontrolleri
 
-- [ ] **Hikâye:** Toy gecesi yayın sürümünde var. Yoksa bu bölüm kısalır. "Erlik söylüyor" ifadesi bilerek seçildi, ihaneti ele vermiyor.
+- [ ] **Hikâye:** Toy gecesi yayın sürümünde var. Yoksa bu bölüm kısalır. Metindeki ifadeler değişirse hikâye belgesiyle karşılaştırılır.
 - [ ] **Uçan kılıç:** Yayın sürümünde düzgün çalışıyor. Çalışmıyorsa madde çıkar.
 - [ ] **50 asker ve süre:** Bugünkü arenaya göre yazıldı. Bu bölüm tasarımdaki gibi eğitime dönüşürse madde değişir.
 - [ ] **Diğer eylemler:** Uzatma, ezme, sabitleme, kılıcı yönetme ve büyütme, balta atma ve geri çağırma yayın sürümünde bir kez denendi.
