@@ -48,7 +48,7 @@ Neden: Steam'de Türk mitolojisi kullanan başka oyunlar var (*The Wolf of Tengr
 - Nesneyi düşmana fırlatma: 2026-12-22 notunda sağ tık hatası açık görünüyor.
 - Hikâyenin ilerisi: mağaza metni yalnızca başlangıcı anlatır.
 
-## Capsule: fikir APPROVED (2026-12-24), görsel henüz yok
+## Capsule: fikir APPROVED (2026-12-24), small ve vertical kaydedildi (2026-12-25)
 
 **Fikir: Avuçtaki asker.** Ön planda beyaz-turkuaz ışıklı dev bir el, karşısında dolunayın önünde havada küçülen bir asker. Kancayı yazısız anlatır.
 
@@ -61,7 +61,7 @@ Neden: Bakılan altı rakip capsule'ın (*Bonelab*, *Warriors of Tengri*, *The W
 - **Renk:** Gece mavisi zemin, soluk ay. Parlak beyaz-turkuaz yalnızca elde ve askerin kenarında, oyunda tutulan nesnenin parlamasıyla aynı. Kesin ton, çekilen ekran görüntüsünden alınacak.
 - **Ayrışma:** *The Wolf of Tengri* siyah zeminde altın yazı kullanıyor. Logonun arkası siyah değil, mavi gece olmalı.
 - **Kostüm:** Kol, ana menüdeki Toygard modelinin kıyafetiyle aynı.
-- **Logo:** Ana menüdeki TOYGARD logosu, altta ya da üstte sakin bir alanda.
+- **Logo:** Işıklı TOYGARD logosu (çatlayan "O", ışıklı "D"), altta ya da üstte sakin bir alanda. Dört capsule'da da aynı (karar: 2026-12-25). Oyunun içindeki sade logo değişmez.
 - **Kullanılmayacaklar:** Kan, kopan uzuv, kurt, slogan, ödül, "Wishlist now".
 
 **Renk kararı (2026-12-24):** Art bible oyuncunun gücünü altın (`#E8B04A`) tanımlıyor, oyunda ise tutulan nesne beyaz-turkuaz parlıyor. Capsule oyuna uyar. Art bible değiştirilmedi.
@@ -69,6 +69,17 @@ Neden: Bakılan altı rakip capsule'ın (*Bonelab*, *Warriors of Tengri*, *The W
 ### Küçük capsule: ezilen "O"
 
 Sahnenin kırpılmışı değil, ayrı tasarım. TOYGARD logosu alanı neredeyse tamamen doldurur, "O" harfi görünmez bir güçle ezilir, kenarında beyaz-turkuaz ışık vardır. Arka plan sade gece mavisi. "O" ezilmiş haliyle de harf olarak okunmalı.
+
+**Karar (2026-12-25):** Çatlayan "O" ve ışıklı "D" bulunan logo küçük capsule olarak seçildi: [small_462x174.png](capsule/small_462x174.png). Aynı ışıklı logo header, main ve vertical'da da kullanılır. Oyundaki sade TOYGARD logosu değişmez.
+
+İyileştirme önerileri, zorunlu değil: "D"nin parlaması kalkarsa dikkat "O"ya gider; "O" çatlamış yerine içe ezilmiş görünürse kancayı daha iyi anlatır.
+
+### Vertical: kaydedilen sürüm
+
+[vertical_748x896.png](capsule/vertical_748x896.png), 2026-12-25'te kaydedildi (864 x 1152 kaynaktan kırpıldı).
+
+- ⚠ **Bileklikteki sembol:** Kırık kollu kare motif küçük boyda gamalı haça benzetilebilir. Yayından önce header'daki baklava desenli sembolle değiştirilmeli. Koldaki altın desen de sadeleşmeli.
+- **Brieften ayrılan yerler:** El kapanmıyor, asker küçülüyor gibi durmuyor, şimşek elektrik gücü izlenimi veriyor.
 
 ### Boyutlar
 
@@ -88,7 +99,8 @@ Valve'ın [boyut](https://partner.steamgames.com/doc/store/assets/standard) ve [
 
 ### Çizimden sonra kontrol
 
-- [ ] 184 x 69 ve 120 x 45 boyutunda TOYGARD okunuyor.
+- [ ] ⚠ Vertical'daki bileklik sembolü değişti.
+- [x] 184 x 69 ve 120 x 45 boyutunda TOYGARD okunuyor (küçük capsule, 2026-12-25'te denendi).
 - [ ] Gri tonda el ve asker zeminden ayrılıyor.
 - [ ] Rakip capsule'ların yanında fark ediliyor.
 - [ ] El, parmaklar ve kostüm kusursuz ve oyundaki görünüme uygun.
