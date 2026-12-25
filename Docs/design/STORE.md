@@ -2,6 +2,24 @@
 
 Steam sayfasındaki metinlerin tek kaynağı. Durumlar: `UNKNOWN` (başlanmadı), `APPROVED` (kullanıcı onayladı), `LOCKED` (yayında).
 
+## Oynanış videosunda görülenler (2026-12-25)
+
+Kaynak: [TOYGARD - Gameplay](https://www.youtube.com/watch?v=hj8AR2yKwVM). Görüntü kare kare incelendi, ses dinlenmedi. Video güncel sürümü gösteriyor; yayın sürümünde her madde bir kez daha denenir.
+
+| Konu | Sonuç | Videoda |
+|---|---|---|
+| Kamera | Oynanış 1. şahıs, uçan kılıçta 3. şahıs | 1:48, 3:39 |
+| Tutulan nesnenin rengi | Beyaz-turkuaz | 2:03 |
+| Havada sabitleme | Çalışıyor | 2:02 |
+| Parçayı uzatıp köprü yapma | Çalışıyor | 2:43–3:04 |
+| Balta atma ve geri çağırma | Çalışıyor | 3:17–3:20 |
+| Uçan kılıç | Çalışıyor | 3:39–3:44 |
+| Kılıcı zihinle yönetme | Çalışıyor | 3:52, 4:50 |
+| 50 asker ve süre | Arenada var | 3:45–5:36 |
+| Askeri ezme | Çalışıyor, geliştirici de onayladı | 5:10 |
+
+Videodan kesinleşmeyenler: kılıcın büyümesi, sabitlenmiş sandıkların üstüne çıkma, uzuv kopması, toy gecesi metni.
+
 ## Kanca: APPROVED (2026-12-24)
 
 **Zihninle tut, sonra boyutunu değiştir.** Mekanik öne geçer, Türk mitolojisi dünyayı tanıtır.
@@ -20,16 +38,17 @@ Neden: Steam'de Türk mitolojisi kullanan başka oyunlar var (*The Wolf of Tengr
 
 ### Yayından önce kontrol
 
-- [ ] Metindeki dört eylem yayınlanacak sürümde çalışıyor: tutma, tahtayı uzatma, havada sabitleme, askeri ezme. Proje notlarından alındı, bu metin için oyunda denenmedi.
+- [ ] Metindeki dört eylem yayınlanacak sürümde çalışıyor: tutma, tahtayı uzatma, havada sabitleme, askeri ezme. Dördü de 2026-12-25 videosunda çalışıyor, yayın sürümünde yeniden denenecek.
 - [ ] Karakter sayısı Steamworks'teki sayaca sığıyor. Valve kesin sınır vermiyor, "a few hundred characters" diyor ([kaynak](https://partner.steamgames.com/doc/store/page/description), 2026-12-24'te okundu).
 
 ### Metne bilerek girmeyenler
 
-- Kılıçla uçma ve düşmanın silahını kapma: güncel sürümde çalıştıkları doğrulanmadı. Kılıçla uçma uzun açıklamada ⚠ ile duruyor.
+- Kılıçla uçma: videoda çalışıyor, uzun açıklamada yer alıyor.
+- Düşmanın silahını kapma: güncel sürümde çalıştığı doğrulanmadı.
 - Nesneyi düşmana fırlatma: 2026-12-22 notunda sağ tık hatası açık görünüyor.
 - Hikâyenin ilerisi: mağaza metni yalnızca başlangıcı anlatır.
 
-## Capsule: fikir APPROVED (2026-12-24), görsel henüz yok
+## Capsule: fikir APPROVED (2026-12-24), small ve vertical kaydedildi (2026-12-25)
 
 **Fikir: Avuçtaki asker.** Ön planda beyaz-turkuaz ışıklı dev bir el, karşısında dolunayın önünde havada küçülen bir asker. Kancayı yazısız anlatır.
 
@@ -42,7 +61,7 @@ Neden: Bakılan altı rakip capsule'ın (*Bonelab*, *Warriors of Tengri*, *The W
 - **Renk:** Gece mavisi zemin, soluk ay. Parlak beyaz-turkuaz yalnızca elde ve askerin kenarında, oyunda tutulan nesnenin parlamasıyla aynı. Kesin ton, çekilen ekran görüntüsünden alınacak.
 - **Ayrışma:** *The Wolf of Tengri* siyah zeminde altın yazı kullanıyor. Logonun arkası siyah değil, mavi gece olmalı.
 - **Kostüm:** Kol, ana menüdeki Toygard modelinin kıyafetiyle aynı.
-- **Logo:** Ana menüdeki TOYGARD logosu, altta ya da üstte sakin bir alanda.
+- **Logo:** Işıklı TOYGARD logosu (çatlayan "O", ışıklı "D"), altta ya da üstte sakin bir alanda. Dört capsule'da da aynı (karar: 2026-12-25). Oyunun içindeki sade logo değişmez.
 - **Kullanılmayacaklar:** Kan, kopan uzuv, kurt, slogan, ödül, "Wishlist now".
 
 **Renk kararı (2026-12-24):** Art bible oyuncunun gücünü altın (`#E8B04A`) tanımlıyor, oyunda ise tutulan nesne beyaz-turkuaz parlıyor. Capsule oyuna uyar. Art bible değiştirilmedi.
@@ -50,6 +69,17 @@ Neden: Bakılan altı rakip capsule'ın (*Bonelab*, *Warriors of Tengri*, *The W
 ### Küçük capsule: ezilen "O"
 
 Sahnenin kırpılmışı değil, ayrı tasarım. TOYGARD logosu alanı neredeyse tamamen doldurur, "O" harfi görünmez bir güçle ezilir, kenarında beyaz-turkuaz ışık vardır. Arka plan sade gece mavisi. "O" ezilmiş haliyle de harf olarak okunmalı.
+
+**Karar (2026-12-25):** Çatlayan "O" ve ışıklı "D" bulunan logo küçük capsule olarak seçildi: [small_462x174.png](capsule/small_462x174.png). Aynı ışıklı logo header, main ve vertical'da da kullanılır. Oyundaki sade TOYGARD logosu değişmez.
+
+İyileştirme önerileri, zorunlu değil: "D"nin parlaması kalkarsa dikkat "O"ya gider; "O" çatlamış yerine içe ezilmiş görünürse kancayı daha iyi anlatır.
+
+### Vertical: kaydedilen sürüm
+
+[vertical_748x896.png](capsule/vertical_748x896.png), 2026-12-25'te kaydedildi (864 x 1152 kaynaktan kırpıldı).
+
+- ⚠ **Bileklikteki sembol:** Kırık kollu kare motif küçük boyda gamalı haça benzetilebilir. Yayından önce header'daki baklava desenli sembolle değiştirilmeli. Koldaki altın desen de sadeleşmeli.
+- **Brieften ayrılan yerler:** El kapanmıyor, asker küçülüyor gibi durmuyor, şimşek elektrik gücü izlenimi veriyor.
 
 ### Boyutlar
 
@@ -64,12 +94,13 @@ Valve'ın [boyut](https://partner.steamgames.com/doc/store/assets/standard) ve [
 
 ### Çizimden önce kontrol
 
-- [ ] Oyunda ezilen asker gerçekten küçülerek yok oluyor. Capsule oyunda olmayan bir anı göstermemeli.
-- [ ] Kamera netleşti. Art bible 3. şahıs diyor, bakılan oynanış karelerinde karakter görünmüyor. 1. şahıssa el oyuncunun kendi eli gibi çizilir.
+- [x] Oyunda ezilen asker küçülerek yok oluyor (videoda 5:10, geliştirici onayı 2026-12-25).
+- [x] Kamera netleşti: oynanış 1. şahıs, el oyuncunun kendi eli gibi çizilir. Art bible hâlâ 3. şahıs diyor, değiştirilmedi.
 
 ### Çizimden sonra kontrol
 
-- [ ] 184 x 69 ve 120 x 45 boyutunda TOYGARD okunuyor.
+- [ ] ⚠ Vertical'daki bileklik sembolü değişti.
+- [x] 184 x 69 ve 120 x 45 boyutunda TOYGARD okunuyor (küçük capsule, 2026-12-25'te denendi).
 - [ ] Gri tonda el ve asker zeminden ayrılıyor.
 - [ ] Rakip capsule'ların yanında fark ediliyor.
 - [ ] El, parmaklar ve kostüm kusursuz ve oyundaki görünüme uygun.
@@ -95,7 +126,7 @@ Yükleme sırasıyla:
 | 7 | **Erlik heykeli:** ay ışığında heykel, önde büyütülmüş bir kaya | Dünya ve ölçek | Arena, heykel yönü | Evet |
 | Yedek | **Kılıçla uçuş:** aşağıda arena | Hareket özgürlüğü | Balta alanı ya da arena | Evet |
 
-7 numara sonda, çünkü ayrı bir sayfa arka planı yüklenmezse Steam onu son ekran görüntüsünden üretiyor. Yedek kare yalnızca uçuş düzgün çalışıyorsa kullanılır; araya girerse 7 yine sonda kalır.
+7 numara sonda, çünkü ayrı bir sayfa arka planı yüklenmezse Steam onu son ekran görüntüsünden üretiyor. Uçuş 2026-12-25 videosunda çalışıyor. Yedek kare araya girerse 7 yine sonda kalır.
 
 ### Valve kuralları
 
@@ -121,7 +152,7 @@ Sıra ağırlıktır. ⚠ işaretliler yayından önce doğrulanacak.
 |---|---|---|
 | 1 | Physics | Tutma, boyut değiştirme, sabitleme |
 | 2 | Mythology | Erlik ve Türk mitolojisi |
-| 3 | First-Person ⚠ | Bakılan oynanış karelerinde karakter görünmüyor |
+| 3 | First-Person | Oynanış 1. şahıs, yalnızca uçan kılıçta 3. şahıs |
 | 4 | Dark Fantasy | Mağara, taş tanrı, ölümden dönüş |
 | 5 | Action-Adventure | Bulmaca, yol ve dövüş birlikte |
 | 6 | Combat | Arenadaki 50 düşman |
@@ -144,7 +175,7 @@ Steam'in etiket kataloğunda "Telekinesis" yok (2026-12-24).
 
 ### Etiket kontrolleri
 
-- [ ] **First-Person:** Yayın sürümü 3. şahıssa yerine `Third Person` gelir. Art bible 3. şahıs diyor.
+- [x] **First-Person:** 2026-12-25 videosunda oynanış 1. şahıs. Yayından önce kamera değişirse etiket de değişir.
 - [ ] **Gore:** Uzuv kopması yayın sürümünde yoksa etiket çıkar.
 - [ ] **Tag Wizard:** Benzer oyunlar önizlemesinde *Dark Messiah* ve *Dishonored* gibi oyunlar çıkıyor. Çoğunlukla VR oyunları çıkarsa sıra yeniden düşünülür.
 
@@ -199,8 +230,8 @@ Mağaza sayfalarındaki etiketlerle ortak sayı, 2026-12-24: Blade & Sorcery 11,
 > - Pin objects in mid-air to build your own path
 > - Control a sword with your mind and make it larger
 > - Throw an axe and call it back
-> - Ride a flying sword ⚠
-> - Bring down 50 soldiers before time runs out ⚠
+> - Ride a flying sword
+> - Bring down 50 soldiers before time runs out
 
 ### Türkçe
 
@@ -235,15 +266,15 @@ Mağaza sayfalarındaki etiketlerle ortak sayı, 2026-12-24: Blade & Sorcery 11,
 > - Nesneleri havada sabitleyip kendi yolunu kur
 > - Bir kılıcı zihninle yönet ve büyüt
 > - Baltanı fırlat, sonra geri çağır
-> - Uçan bir kılıca bin ⚠
-> - Süre dolmadan 50 askeri devir ⚠
+> - Uçan bir kılıca bin
+> - Süre dolmadan 50 askeri devir
 
 ### Uzun açıklama kontrolleri
 
 - [ ] **Hikâye:** Toy gecesi yayın sürümünde var. Yoksa bu bölüm kısalır. Metindeki ifadeler değişirse hikâye belgesiyle karşılaştırılır.
-- [ ] **Uçan kılıç:** Yayın sürümünde düzgün çalışıyor. Çalışmıyorsa madde çıkar.
-- [ ] **50 asker ve süre:** Bugünkü arenaya göre yazıldı. Bu bölüm tasarımdaki gibi eğitime dönüşürse madde değişir.
-- [ ] **Diğer eylemler:** Uzatma, ezme, sabitleme, kılıcı yönetme ve büyütme, balta atma ve geri çağırma yayın sürümünde bir kez denendi.
+- [ ] **Uçan kılıç:** 2026-12-25 videosunda çalışıyor. Yayın sürümünde bozulursa madde çıkar.
+- [ ] **50 asker ve süre:** 2026-12-25 videosundaki arenada var. Bu bölüm tasarımdaki gibi eğitime dönüşürse madde değişir.
+- [ ] **Diğer eylemler:** Uzatma, ezme, sabitleme, kılıcı yönetme ve büyütme, balta atma ve geri çağırma yayın sürümünde bir kez denendi. Kılıcı büyütme dışındakiler 2026-12-25 videosunda çalışıyor.
 - [ ] **Diller:** Menüler ve dersler İngilizce olduğu sürece Steam'de Türkçe arayüz işaretlenmez. Türkçe mağaza metni ayrı bir şeydir.
 
 ### GIF kuralları
@@ -268,11 +299,11 @@ Mağaza sayfalarındaki etiketlerle ortak sayı, 2026-12-24: Blade & Sorcery 11,
 | 0:13–0:17 | Arenada askerler dört yandan geliyor, sayaç görünüyor | Tehdit | Savaş davulu |
 | 0:17–0:21 | Kılıç zihinle yönetiliyor, büyüyor, kalabalığın içinden geçiyor | Gücün silaha etkisi | Müzik yükselir |
 | 0:21–0:24 | Ay ışığında Erlik heykeli | Dünya, kısa nefes | Müzik kısılır, rüzgâr |
-| 0:24–0:27 | Uçan kılıçla arenanın üstünden geçiş ⚠ | Hareket | Müzik geri gelir |
+| 0:24–0:27 | Uçan kılıçla arenanın üstünden geçiş | Hareket | Müzik geri gelir |
 | 0:27–0:35 | 7–8 hızlı kesme: ezme, büyütme, balta, kılıç, kaçış | Zirve | Kesmeler ritme oturur |
 | 0:35–0:40 | Son asker eziliyor, ses kesiliyor, mavi gecede TOYGARD logosu | Kapanış | Tek vuruş, rüzgâr |
 
-⚠ Uçan kılıç yayın sürümünde düzgün çalışmıyorsa yerine dev kaya büyütme sahnesi gelir.
+Uçan kılıç 2026-12-25 videosunda çalışıyor. Yayın sürümünde bozulursa yerine dev kaya büyütme sahnesi gelir.
 
 ### Kurgu kuralları (bizim)
 
@@ -296,7 +327,7 @@ Mağaza sayfalarındaki etiketlerle ortak sayı, 2026-12-24: Blade & Sorcery 11,
 | Kalabalık | Fragman, 3. ekran görüntüsü |
 | Kılıç | Fragman, GIF 3 |
 | Heykel | Fragman, 7. ekran görüntüsü |
-| Uçan kılıç ⚠ | Fragman, yedek ekran görüntüsü |
+| Uçan kılıç | Fragman, yedek ekran görüntüsü |
 | Hedef kuklası | Yalnızca 5. ekran görüntüsü |
 
 ### Fragman kontrolleri
@@ -317,7 +348,7 @@ Mağaza sayfalarındaki etiketlerle ortak sayı, 2026-12-24: Blade & Sorcery 11,
 | Tarih (2027) | İş | Kaynak |
 |---|---|---|
 | Ocak başı | Steamworks kaydı ve vergi formu; doğrulama 30 güne kadar sürebiliyor | Valve |
-| Ocak | Kamera, ezme anı ve ⚠ maddelerin denenmesi, çekimler | Bizim |
+| Ocak | Kalan ⚠ maddelerin denenmesi, çekimler | Bizim |
 | 12 Şubat | Capsule, ekran görüntüleri ve fragman hazır | Bizim |
 | 18 Şubat | Sayfa incelemeye gönderilir, en az 7 iş günü önce | Valve |
 | **1 Mart** | **Sayfa açılır** | Bizim |
